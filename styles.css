@@ -1077,3 +1077,51 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .person__path b { font: italic 800 16px/1.2 var(--display); color: #fff; }
 .person__path span { font-size: 14px; color: var(--ink-2); line-height: 1.45; }
 .team .person { align-items: flex-start; }
+
+/* ==========================================================
+   v7 · entrada: título em 4 linhas, números na primeira tela,
+   celular maior; no celular, a conversa logo abaixo do botão
+   ========================================================== */
+.hero { padding: 124px 0 72px; }
+.hero__grid {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "copy visual" "proof visual";
+  column-gap: 40px; row-gap: 0; align-items: stretch; align-content: center;
+}
+.hero__copy { grid-area: copy; align-self: end; }
+.hero__visual { grid-area: visual; align-self: center; }
+.hero__proof { grid-area: proof; align-self: start; margin-top: 40px; }
+.hero .display { font-size: clamp(40px, 4.2vw, 60px); line-height: 1.03; }
+.hero .eyebrow { margin-bottom: 22px; }
+.hero__copy .lead { margin-top: 22px; }
+.hero__ctas { margin-top: 30px; }
+
+.hero__visual { grid-template-columns: 300px 190px; column-gap: 14px; row-gap: 14px; padding: 0; }
+.hero__visual .phone { width: 300px; height: 600px; }
+
+@media (max-width: 1180px) and (min-width: 921px) {
+  .hero__proof { gap: 18px; flex-wrap: nowrap; }
+  .hero__proof b { font-size: 23px; }
+  .hero__proof span { font-size: 13px; }
+}
+@media (max-width: 920px) {
+  .br-lg { display: none; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "visual" "proof"; row-gap: 0; }
+  .hero__visual { margin-top: 36px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; row-gap: 12px; max-width: 380px; }
+  .hero__proof { margin-top: 32px; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 104px 0 56px; }
+  .hero .eyebrow { margin-bottom: 18px; font-size: 13px; }
+  .hero__copy .lead { margin-top: 18px; font-size: 16.5px; }
+  .hero__ctas { margin-top: 24px; }
+  .hero__ctas .btn--grad { width: 100%; justify-content: center; }
+  .hero__ctas .btn--ghost { display: none; }
+  .hero__visual { margin-top: 28px; }
+  .hero__visual .phone { width: 100%; max-width: 330px; height: 470px; }
+  .hero__visual .chat { justify-content: flex-start; padding-bottom: 16px; }
+  .hero__proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+  .hero__proof li { padding-left: 10px; }
+  .hero__proof b { font-size: 21px; white-space: nowrap; }
+  .hero__proof span { font-size: 12.5px; line-height: 1.3; }
+}
