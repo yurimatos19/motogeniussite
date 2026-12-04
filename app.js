@@ -5,7 +5,7 @@
 // >>> CONFIGURAR: número do WhatsApp comercial (só dígitos, com DDI 55 e DDD).
 // Exemplo: "5581999998888". Enquanto estiver vazio, o formulário leva
 // para a página de agendamento da AutoGenius.
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "5581920097126";
 const FALLBACK_URL = "https://useautogenius.com/#agendar";
 
 // >>> CONFIGURAR (opcional). Tudo vazio = nada é carregado.
