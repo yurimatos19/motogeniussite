@@ -8,6 +8,16 @@
 const WHATSAPP_NUMBER = "";
 const FALLBACK_URL = "https://useautogenius.com/#agendar";
 
+// >>> CONFIGURAR (opcional). Tudo vazio = nada é carregado.
+// LEAD_WEBHOOK_URL: endereço que recebe cada lead do formulário em JSON
+//   (ex.: webhook do CRM AutoGenius). Assim nenhum lead se perde, mesmo
+//   se a pessoa fechar o WhatsApp sem enviar.
+// META_PIXEL_ID / GA4_ID: medição de anúncios. Só carregam depois que o
+//   visitante aceita no aviso de cookies.
+const LEAD_WEBHOOK_URL = "";
+const META_PIXEL_ID = "";
+const GA4_ID = "";
+
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fmt = (n) => Math.round(n).toLocaleString("pt-BR");
 
@@ -163,15 +173,120 @@ function calc() {
   $("r-motos").textContent = fmt(motos);
   $("r-reais").textContent = brl(reais);
   $("r-ano").textContent = brl(reais * 12);
+  const perdidos = leads * (frio / 100); // leads/mês que esfriam
+  const horas = perdidos > 0 ? 720 / perdidos : 0;
+  const cada = horas >= 24 ? `1 lead a cada ${fmt(horas / 24)} ${Math.round(horas / 24) === 1 ? "dia" : "dias"}`
+    : horas >= 1.5 ? `1 lead a cada ${fmt(horas)} horas`
+    : horas >= 1 ? "1 lead a cada hora"
+    : `1 lead a cada ${Math.max(1, Math.round(horas * 60))} minutos`;
+  const ev = $("r-every"); if (ev) ev.textContent = cada;
   const pct = Math.min(motos / 60, 1); // 60 motos = ponteiro no máximo
   $("calc-arc").style.strokeDashoffset = String(100 - Math.max(pct * 100, 3));
 }
 inputs.forEach((i) => i.addEventListener("input", calc));
 calc();
 
+/* ---------- origem do visitante (UTM do anúncio) ---------- */
+const ORIGIN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
+function readOrigin() {
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem("mg_origin") || "{}"); } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  const fresh = {};
+  ORIGIN_KEYS.forEach((k) => { if (q.get(k)) fresh[k] = q.get(k).slice(0, 120); });
+  if (Object.keys(fresh).length) {
+    saved = fresh;
+    try { sessionStorage.setItem("mg_origin", JSON.stringify(saved)); } catch (e) {}
+  }
+  if (!saved.referrer && document.referrer && !document.referrer.startsWith(location.origin)) saved.referrer = document.referrer.slice(0, 200);
+  return saved;
+}
+const origin = readOrigin();
+
+/* ---------- medição (só com consentimento) ---------- */
+function track(event, data) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event, ...data });
+  if (window.fbq) window.fbq("track", event === "generate_lead" ? "Lead" : "Contact", data);
+  if (window.gtag) window.gtag("event", event, data);
+}
+function loadTrackers() {
+  if (META_PIXEL_ID && !window.fbq) {
+    const f = (window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); });
+    f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
+    const sc = document.createElement("script"); sc.async = true; sc.src = "https://connect.facebook.net/en_US/fbevents.js";
+    document.head.appendChild(sc);
+    window.fbq("init", META_PIXEL_ID); window.fbq("track", "PageView");
+  }
+  if (GA4_ID && !window.gtag) {
+    const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+    document.head.appendChild(sc);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date()); window.gtag("config", GA4_ID);
+  }
+}
+(function consent() {
+  if (!META_PIXEL_ID && !GA4_ID) return;
+  let choice = null;
+  try { choice = localStorage.getItem("mg_consent"); } catch (e) {}
+  if (choice === "yes") return loadTrackers();
+  if (choice === "no") return;
+  const bar = document.createElement("div");
+  bar.className = "consent";
+  bar.setAttribute("role", "dialog");
+  bar.setAttribute("aria-label", "Aviso de cookies");
+  bar.innerHTML = '<p>Usamos cookies para medir de qual anúncio cada visita veio. Veja a <a href="privacidade/">política de privacidade</a>.</p><div><button type="button" class="btn btn--sm btn--ghost" data-c="no">Recusar</button><button type="button" class="btn btn--sm btn--grad" data-c="yes">Aceitar</button></div>';
+  document.body.appendChild(bar);
+  bar.addEventListener("click", (e) => {
+    const c = e.target.closest("[data-c]"); if (!c) return;
+    try { localStorage.setItem("mg_consent", c.dataset.c); } catch (er) {}
+    if (c.dataset.c === "yes") loadTrackers();
+    bar.remove();
+  });
+})();
+
+/* ---------- calculadora → formulário ---------- */
+let calcUsed = false;
+inputs.forEach((i) => i.addEventListener("change", () => (calcUsed = true), { once: true }));
+$("calc-cta").addEventListener("click", () => {
+  const leads = +$("leads").value;
+  const vol = leads <= 300 ? "Até 300" : leads <= 1000 ? "300 a 1.000" : leads <= 3000 ? "1.000 a 3.000" : "Mais de 3.000";
+  const radio = document.querySelector(`#lead-form input[name="volume"][value="${vol}"]`);
+  if (radio) { radio.checked = true; formStep(2); }
+  calcUsed = true;
+  track("calculator_cta", { leads, motos: $("r-motos").textContent });
+});
+
 /* ---------- formulário ---------- */
 const form = $("lead-form");
 const note = $("form-note");
+// formulário em 2 passos: primeiro um toque, depois os dados
+const steps = [...form.querySelectorAll(".form__step")];
+function formStep(n) {
+  steps.forEach((st) => { const on = +st.dataset.step === n; st.hidden = !on; st.classList.toggle("is-on", on); });
+  $("form-bar").style.width = n === 1 ? "50%" : "100%";
+  if (n === 2) {
+    const v = form.querySelector('input[name="volume"]:checked');
+    $("step2-hint").textContent = v && v.value !== "Não sei"
+      ? `Anotado: ${v.value} leads por mês. Agora é só dizer quem é você.`
+      : "Leva menos de 30 segundos.";
+  }
+}
+form.querySelectorAll('input[name="volume"]').forEach((r) => r.addEventListener("change", () => {
+  track("form_step", { step: 1, volume: r.value });
+  setTimeout(() => { formStep(2); form.querySelector('input[name="nome"]').focus({ preventScroll: true }); }, 220);
+}));
+$("form-back").addEventListener("click", () => formStep(1));
+$("form-again").addEventListener("click", () => window.open(lastUrl, "_blank", "noopener"));
+let lastUrl = FALLBACK_URL;
+
+// sem número configurado, o botão não promete WhatsApp
+if (!WHATSAPP_NUMBER) {
+  const btn = form.querySelector('button[type="submit"]');
+  if (btn && btn.firstChild && btn.firstChild.nodeType === 3) btn.firstChild.textContent = "Pedir demonstração ";
+  note.firstChild.textContent = "Abre a agenda da AutoGenius para marcar a demonstração. Sem spam. Veja a ";
+}
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -188,17 +303,40 @@ form.addEventListener("submit", (e) => {
   }
   note.classList.remove("err");
   const d = Object.fromEntries(new FormData(form));
+  d.volume = d.volume || "Não informado";
+  const calcLine = calcUsed
+    ? `\nNa calculadora: ${$("r-motos").textContent} motos por mês perdidas (${$("r-reais").textContent})`
+    : "";
   const msg =
     `Olá! Quero uma demonstração do MotoGenius.\n\n` +
     `Nome: ${d.nome}\nLoja: ${d.loja}\nCidade: ${d.cidade}\n` +
     `Leads por mês: ${d.volume}` +
-    (d.marcas ? `\nMarcas: ${d.marcas}` : "");
+    (d.marcas ? `\nMarcas: ${d.marcas}` : "") + calcLine +
+    (origin.utm_campaign || origin.utm_source ? `\n(veio de: ${[origin.utm_source, origin.utm_campaign, origin.utm_content].filter(Boolean).join(" · ")})` : "");
+
+  const payload = { ...d, calculadora: calcLine.trim() || null, origem: origin, pagina: location.href.split("?")[0], enviado_em: new Date().toISOString() };
+  if (LEAD_WEBHOOK_URL) {
+    try {
+      const body = new Blob([JSON.stringify(payload)], { type: "application/json" });
+      if (!navigator.sendBeacon || !navigator.sendBeacon(LEAD_WEBHOOK_URL, body))
+        fetch(LEAD_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true }).catch(() => {});
+    } catch (er) {}
+  }
+  track("generate_lead", { volume: d.volume, source: origin.utm_source || origin.referrer || "direto" });
 
   const url = WHATSAPP_NUMBER
     ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
     : FALLBACK_URL;
+  lastUrl = url;
   window.open(url, "_blank", "noopener");
-  note.textContent = "Pronto! Se o WhatsApp não abriu, toque no botão de novo.";
+  const first = d.nome.trim().split(/\s+/)[0];
+  $("done-title").textContent = `Pronto, ${first}!`;
+  $("done-text").textContent = WHATSAPP_NUMBER
+    ? `Sua mensagem sobre a ${d.loja.trim()} abriu no WhatsApp. É só enviar. O que acontece depois:`
+    : `Abrimos a agenda para você marcar a demonstração da ${d.loja.trim()}. O que acontece depois:`;
+  $("form-again").textContent = WHATSAPP_NUMBER ? "Não abriu? Abrir o WhatsApp de novo" : "Não abriu? Abrir a agenda de novo";
+  formStep(3);
+  $("form-bar").style.width = "100%";
 });
 form.querySelectorAll("input").forEach((f) => f.addEventListener("input", () => f.classList.remove("invalid")));
 

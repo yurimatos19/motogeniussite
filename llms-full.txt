@@ -1,0 +1,127 @@
+# MotoGenius: guia completo
+
+> MotoGenius é uma inteligência artificial de pré-atendimento para lojas de motos no Brasil. Ligada ao WhatsApp, ao CRM e aos bancos, ela responde o lead em segundos a qualquer hora, mostra a moto, coleta os dados, simula o crédito em vários bancos, faz follow-up e entrega ao vendedor o cliente já aprovado. Funciona para lojas de qualquer marca. É uma empresa do grupo AutoGenius, de Recife-PE.
+
+Site: https://motogenius.com.br
+Resumo curto: https://motogenius.com.br/llms.txt
+Caso completo: https://motogenius.com.br/caso-moto-facil/
+
+## O problema que resolve
+
+O cliente de moto manda mensagem para três ou quatro lojas ao mesmo tempo e fecha com quem aprovar o crédito primeiro. Se a loja demora, principalmente à noite, no almoço ou no fim de semana, ele compra do concorrente.
+
+- 78% dos clientes compram da empresa que responde primeiro (Lead Connect).
+- Responder em 5 minutos dá 21 vezes mais chance de qualificar o lead do que responder em 30 minutos (InsideSales.com e MIT).
+- 56% dos compradores online preferem comprar à noite ou de madrugada (E-commerce Trends 2026, Octadesk e Opinion Box).
+
+## Para quem é
+
+- Concessionárias de marca que recebem lead de anúncio todo dia e precisam aprovar crédito rápido.
+- Lojas multimarcas, com catálogo grande e vários modelos e marcas.
+- Lojas de seminovas e usadas, com estoque que muda toda semana.
+- Redes e grupos de lojas, com todas as lojas num painel só.
+
+## Como funciona
+
+1. Cliente chama: anúncio, orgânico ou indicação, tudo chega no WhatsApp da loja (API oficial do WhatsApp Business).
+2. IA atende: entende texto e áudio, se apresenta com o nome e o tom da loja, mostra vídeo, preço e cores da moto e entende o apelido que o cliente usa para o modelo.
+3. Coleta os dados: CPF, data de nascimento, CNH e entrada, um de cada vez e com conferência.
+4. Simula: dispara a análise ao mesmo tempo nos bancos e financeiras em que a loja já tem cadastro. O resultado volta para o card no CRM.
+5. Insiste: follow-up automático em 15 minutos, 4 horas e 8 horas, por texto ou áudio, do ponto em que a conversa parou. Depois de 48 horas sem resposta, o card vai para venda perdida, e a conversa reabre sozinha se o cliente voltar a escrever.
+6. Entrega: aprovado, o card vai para o vendedor com tarefa de ligação. Se ninguém ligar, o lead passa para o próximo vendedor (15 min, depois 10 min, depois 5 min), em regras definidas com a equipe comercial.
+
+Crédito recusado: a IA avisa com cuidado e pede o CPF de alguém de confiança, simula de novo automaticamente e, sem outro CPF, oferece o consórcio. Depois de 45 a 90 dias, refaz a simulação dos CPFs reprovados.
+
+A IA não substitui o vendedor. Ela faz o trabalho repetitivo (responder, coletar dado, insistir) e o vendedor fica com o que só gente faz bem: ligar, negociar e entregar a chave.
+
+## CRM AutoGenius
+
+O MotoGenius usa o CRM da AutoGenius, com todas as etapas da venda. Se a loja já usa outro CRM, como o Kommo, o MotoGenius funciona com ele.
+
+Funil de moto (financiamento): Novo lead → Coletando dados → Aguardando simulação → Proposta aprovada → Vendedor contactou → Venda ganha. Desvios: À vista ou cartão, Proposta recusada, Venda perdida.
+
+Funil de consórcio: leva o lead ao funil, envia a tabela de planos da loja, informa as parcelas do modelo em todos os prazos, coleta o cadastro e passa ao especialista.
+
+Peças, oficina e à vista: descobre a peça ou o serviço e o modelo, responde endereço, horário, cores e catálogo, e passa à vista e cartão direto ao vendedor.
+
+Em todas as etapas a IA preenche o card, move a etapa, marca a origem do anúncio e distribui os leads entre os vendedores em rodízio automático.
+
+## Segurança e controle
+
+- Humano assume: uma etiqueta no CRM desliga a IA naquele lead.
+- Regras travadas: os passos críticos são executados pelo sistema, sem depender do julgamento da IA.
+- Sem invenção: preços, cores e condições vêm do cadastro da loja. Aprovação de crédito nunca é prometida.
+- Tudo registrado: notas no card mostram tudo o que foi enviado, inclusive o texto dos áudios.
+- LGPD: os dados são processados só pelas ferramentas contratadas em nome da loja e não são usados para treinar modelos de IA.
+- Evolução contínua: cada situação nova vira uma regra e passa por testes antes de ir ao ar.
+
+## Resultados reais
+
+O MotoGenius foi construído e testado na operação diária da concessionária Moto Fácil Shineray. Média mensal de janeiro a outubro de 2026 (antes da IA) comparada a novembro de 2026 (com a IA), segundo o CRM e o painel da IA da loja:
+
+| Indicador | Antes | Com a IA |
+|---|---|---|
+| Primeira resposta (mediana) | 28 min | 15 s |
+| Até o vendedor assumir o lead | 5h28 | 7 min |
+| Leads por mês | 2.173 | 2.141 |
+| Clientes com crédito aprovado por mês | 88 | 230 (2,6×) |
+| Taxa de aprovação das simulações | 10,6% | 25% |
+| Leads com o anúncio de origem marcado | 6% | 100% |
+
+- 100% dos leads respondidos em até 1 minuto.
+- 1 minuto da simulação ao resultado dos bancos (mediana).
+- 366 novos CPFs pedidos depois de uma recusa, com 94 aprovados.
+- 1.473 leads receberam follow-up em novembro e 658 voltaram a responder (45%).
+- Em outubro e novembro de 2026, 39 das 58 vendas da loja (2 em 3) vieram do digital.
+
+Painel por anúncio (novembro de 2026): o anúncio #66 trouxe 35% menos leads que o #91, mas gerou mais CPFs (242 contra 228) e mais aprovados (53 contra 44). O painel mostra cada etapa do funil, o tempo de resposta da equipe e a conversão por vendedor e por anúncio.
+
+## Implantação
+
+Menos de 30 dias, em quatro semanas. A equipe do MotoGenius faz tudo.
+
+1. Semana 1, conhecer: catálogo, preços, vídeos, tom de voz e o jeito de vender da loja.
+2. Semana 2, montar: pré-atendente com o nome da loja, ligado ao WhatsApp, ao CRM e aos bancos.
+3. Semana 3, testar: conversas de teste e simulações só observando, sem risco.
+4. Semana 4, lançar: equipe treinada no CRM e no painel, IA ligada para todos os leads.
+
+A loja precisa ter: número no WhatsApp Business API (o MotoGenius ajuda na migração), cadastro nos bancos e os vídeos das motos.
+
+## Perguntas frequentes
+
+**Funciona para qualquer marca de moto?**
+Sim. Nasceu numa concessionária, mas funciona para lojas de qualquer marca, multimarcas e seminovas, com o catálogo, os preços e os vídeos da loja.
+
+**Vai substituir meus vendedores?**
+Não. Faz o pré-atendimento. Quando o cliente é aprovado, o card vai para o vendedor ligar e fechar.
+
+**O cliente percebe que é uma IA?**
+O pré-atendente se apresenta pelo nome, com o tom de voz da loja, e responde por texto ou áudio com voz natural. Quando precisa de alguém da equipe, a conversa passa para o vendedor.
+
+**A IA pode inventar preço ou prometer aprovação?**
+Não. Preços e condições vêm do cadastro da loja e a aprovação nunca é prometida.
+
+**Com quais bancos simula?**
+Com os bancos e financeiras em que a loja já tem cadastro, vários ao mesmo tempo.
+
+**Preciso trocar meu CRM ou meu número de WhatsApp?**
+Não precisa trocar de CRM. O número precisa estar na API oficial do WhatsApp Business.
+
+**Quanto tempo leva para começar?**
+Menos de 30 dias.
+
+## Quem está por trás
+
+O MotoGenius é a plataforma para lojas de motos da AutoGenius, empresa de inteligência artificial de Recife-PE. Não é uma agência de marketing: os engenheiros constroem o próprio produto, e ele funciona junto com a agência da loja.
+
+- AutoGenius: mais de 80 empresas com IA em produção e 3 milhões de mensagens processadas pelos agentes. https://useautogenius.com
+- Yuri Matos, sócio do MotoGenius e fundador e CEO da AutoGenius (mais de 80 empresas com IA em produção). Na Amigo Tech, criou a IA que ficou entre as 6 melhores do mundo em 2025 em um prêmio mundial do Google. Na Onebeat, foi o analista de dados responsável pela operação no Brasil, com IA de estoque para redes como Aramis, Calvin Klein, Vivara e Usaflex.
+- Guilherme Moraes, sócio do MotoGenius e da concessionária Moto Fácil, onde o MotoGenius foi construído e testado. Consultor na ACE Consultoria, com projetos de gestão e processo comercial para empresas como a EY (Ernst & Young). Passou pela Moto Honda da Amazônia (comercial, treinamento e campo pós-venda). Formado em Administração pela UFPE.
+
+## Contato
+
+- E-mail: yuri@motogenius.com.br e guilherme@motogenius.com.br
+- Pedir uma demonstração: https://motogenius.com.br/#contato
+- Auto Genius Soluções Inteligentes Ltda, CNPJ 61.383.608/0001-37
+- Rua Capitão José da Luz, 58, Empresarial Rio Capibaribe, sala 203, Ilha do Leite, Recife-PE, 50070-540
+- Instagram: https://www.instagram.com/useautogenius/
