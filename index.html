@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MotoGenius · IA que vende moto no WhatsApp</title>
+  <meta name="description" content="MotoGenius é a IA que atende o lead da sua loja de motos no WhatsApp em segundos, simula o crédito nos bancos e entrega ao vendedor o cliente já aprovado. Para lojas de qualquer marca. Uma empresa do grupo AutoGenius.">
+  <meta name="theme-color" content="#060C20">
+  <meta property="og:title" content="MotoGenius · IA que vende moto no WhatsApp">
+  <meta property="og:description" content="Atende em segundos, simula nos bancos e entrega o cliente aprovado ao vendedor. 24 horas, para lojas de qualquer marca.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon_96.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon_192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="topo">
+  <div class="wrap nav__inner">
+    <a href="#topo" class="nav__logo" aria-label="MotoGenius, início"><img src="assets/logo.png" alt="MotoGenius" width="190" height="35"></a>
+    <nav class="nav__links" id="menu" aria-label="Principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#crm">CRM</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#painel">Painel</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#grupo">Quem somos</a>
+      <a href="#contato" class="btn btn--sm btn--grad nav__cta">Quero uma demonstração</a>
+    </nav>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow reveal"><span class="dot"></span> IA para lojas de motos · qualquer marca</p>
+      <h1 class="display reveal">Seu lead respondido em <span class="grad-text">15 segundos.</span> Sábado às 22h também.</h1>
+      <p class="lead reveal">O MotoGenius atende o cliente no WhatsApp na hora, mostra a moto, simula o crédito nos bancos e entrega ao seu vendedor quem <strong>já está aprovado</strong>. Seu time só liga para quem pode comprar.</p>
+      <div class="hero__ctas reveal">
+        <a href="#contato" class="btn btn--grad">Quero ver na minha loja <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#como-funciona" class="btn btn--ghost">Como funciona</a>
+      </div>
+      <ul class="hero__proof reveal">
+        <li><b>24/7</b><span>atendimento sem fila</span></li>
+        <li><b>4+</b><span>bancos por simulação</span></li>
+        <li><b>&lt; 30 dias</b><span>para sua loja estar no ar</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__visual reveal" aria-label="Exemplo de conversa do MotoGenius no WhatsApp">
+      <div class="gauge-card float-a">
+        <svg class="gauge" viewBox="0 0 200 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-arc" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#FF001C"/><stop offset=".35" stop-color="#D80073"/><stop offset=".55" stop-color="#6438EF"/><stop offset=".78" stop-color="#00D8F9"/><stop offset="1" stop-color="#0081FF"/>
+            </linearGradient>
+          </defs>
+          <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12" stroke-linecap="round"/>
+          <path class="gauge__arc" d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="url(#g-arc)" stroke-width="12" stroke-linecap="round" pathLength="100"/>
+          <g class="gauge__needle"><line x1="100" y1="105" x2="100" y2="42" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="105" r="8" fill="#fff"/></g>
+        </svg>
+        <div class="gauge-card__txt"><small>Primeira resposta</small><b>28 min <i>→</i> <span class="grad-text">15 s</span></b></div>
+      </div>
+
+      <div class="phone">
+        <div class="phone__top">
+          <img src="assets/icone.png" alt="" width="34" height="34">
+          <div><b>Sua Loja de Motos</b><small class="typing-status">online</small></div>
+        </div>
+        <div class="chat" id="chat" aria-live="off"></div>
+      </div>
+
+      <div class="approved-card float-b">
+        <span class="approved-card__ico">✓</span>
+        <div><b>Crédito pré-aprovado</b><small>Card enviado ao vendedor · ligar agora</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Concessionárias</span><i></i><span>Lojas multimarcas</span><i></i><span>Seminovas e usadas</span><i></i><span>Motos elétricas</span><i></i><span>Redes e grupos</span><i></i><span>Financiamento</span><i></i><span>Consórcio</span><i></i><span>24 horas por dia</span><i></i>
+    <span>Concessionárias</span><i></i><span>Lojas multimarcas</span><i></i><span>Seminovas e usadas</span><i></i><span>Motos elétricas</span><i></i><span>Redes e grupos</span><i></i><span>Financiamento</span><i></i><span>Consórcio</span><i></i><span>24 horas por dia</span><i></i>
+  </div>
+</div>
+
+<!-- ============ AO VIVO ============ -->
+<section class="live" id="agora" aria-labelledby="live-msg">
+  <div class="live__bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap live__inner">
+    <p class="live__day"><span class="dot dot--red"></span> Agora · <span id="live-day">hoje</span></p>
+    <div class="live__clock" id="live-clock" aria-hidden="true">00:00:00</div>
+    <h2 class="live__msg" id="live-msg">Um cliente acabou de chamar sua loja no WhatsApp.</h2>
+    <p class="live__sub" id="live-sub">Quem responder primeiro leva a moto.</p>
+
+    <div class="race" id="race">
+      <div class="race__lane race__lane--slow">
+        <div class="race__head"><span>Atendimento comum</span><b class="race__time" id="t-slow">00:00</b></div>
+        <div class="race__track"><i id="bar-slow"></i></div>
+        <p class="race__status" id="s-slow"><span class="spin"></span> Mensagem entregue. Aguardando alguém da loja…</p>
+      </div>
+      <div class="race__lane race__lane--fast">
+        <div class="race__head"><span><img src="assets/icone.png" alt="" width="20" height="20"> Com MotoGenius</span><b class="race__time" id="t-fast">00:00</b></div>
+        <div class="race__track"><i id="bar-fast"></i></div>
+        <p class="race__status" id="s-fast"><span class="spin"></span> Lendo a mensagem…</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEMA ============ -->
+<section class="section" id="problema">
+  <div class="wrap">
+    <div class="split split--media">
+      <figure class="photo photo--tall reveal">
+        <img src="assets/img/noite.jpg" alt="Cliente olhando o celular à noite, esperando resposta da loja" loading="lazy">
+        <figcaption><span class="pill pill--red">Sem resposta</span> Visto às 22:14</figcaption>
+      </figure>
+      <div>
+        <p class="kicker reveal">O problema</p>
+        <h2 class="h2 reveal">Ele viu o vídeo da moto, sentiu vontade e chamou. <span class="muted">Sua loja estava fechada.</span></h2>
+        <p class="body reveal">O cliente de moto manda mensagem para três ou quatro lojas ao mesmo tempo e fecha com quem aprovar o crédito primeiro. Se ninguém responde, ele não espera até segunda: compra do concorrente.</p>
+        <div class="stats3">
+          <div class="stat reveal"><b data-count="78" data-suffix="%">78%</b><span>dos clientes compram da empresa que responde primeiro</span><small>Lead Connect</small></div>
+          <div class="stat reveal"><b data-count="21" data-suffix="×">21×</b><span>mais chance de qualificar o lead respondendo em 5 min do que em 30</span><small>InsideSales.com e MIT</small></div>
+          <div class="stat reveal"><b data-count="56" data-suffix="%">56%</b><span>dos compradores online preferem comprar à noite ou de madrugada</span><small>E-commerce Trends 2026</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="curve reveal">
+      <div class="curve__head">
+        <div>
+          <p class="kicker">O lead esfria rápido</p>
+          <h3 class="h3">Em 30 minutos, a chance de fechar despenca.</h3>
+          <p class="body small">Basta o vendedor sair para almoçar. Enquanto ele come, o lead já recebeu resposta de outra loja.</p>
+        </div>
+        <div class="curve__legend"><span><i class="lg lg--grad"></i>Chance de qualificar o lead</span></div>
+      </div>
+      <svg class="curve__svg" viewBox="0 0 800 260" role="img" aria-label="Gráfico: responder em 5 minutos vale 100; em 30 minutos, menos de 5.">
+        <defs>
+          <linearGradient id="c-line" x1="0" x2="1"><stop offset="0" stop-color="#00DDF8"/><stop offset=".5" stop-color="#6438EF"/><stop offset="1" stop-color="#FF001C"/></linearGradient>
+          <linearGradient id="c-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00DDF8" stop-opacity=".28"/><stop offset="1" stop-color="#00DDF8" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g class="curve__grid"><line x1="60" y1="30" x2="780" y2="30"/><line x1="60" y1="100" x2="780" y2="100"/><line x1="60" y1="170" x2="780" y2="170"/><line x1="60" y1="225" x2="780" y2="225"/></g>
+        <path class="curve__area" d="M60 30 C 180 30, 230 150, 330 190 S 600 218, 780 220 L780 225 L60 225 Z" fill="url(#c-fill)"/>
+        <path class="curve__line" d="M60 30 C 180 30, 230 150, 330 190 S 600 218, 780 220" fill="none" stroke="url(#c-line)" stroke-width="5" stroke-linecap="round" pathLength="100"/>
+        <circle cx="60" cy="30" r="9" fill="#00DDF8"/><circle cx="780" cy="220" r="9" fill="#FF001C"/>
+        <text x="78" y="22" class="curve__val">100</text><text x="738" y="206" class="curve__val curve__val--red">&lt; 5</text>
+        <text x="60" y="252" class="curve__ax">5 min</text><text x="330" y="252" class="curve__ax" text-anchor="middle">15 min</text><text x="780" y="252" class="curve__ax" text-anchor="end">30 min</text>
+      </svg>
+      <p class="source">Índice de chance de qualificar o lead (5 minutos = 100). Fonte: Oldroyd, InsideSales.com/MIT, 2007.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MATHEUS ============ -->
+<section class="section section--alt" id="como-funciona">
+  <div class="wrap">
+    <div class="center-head">
+      <p class="kicker reveal">Conheça o pré-atendente</p>
+      <h2 class="h2 reveal">Um vendedor de pré-atendimento <span class="grad-text">que nunca dorme.</span></h2>
+      <p class="body reveal">Com o nome e o jeito da sua loja. Ele não fecha a venda: prepara o cliente para o seu vendedor fechar.</p>
+    </div>
+
+    <div class="features">
+      <article class="feature reveal">
+        <div class="feature__ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Responde em segundos</h3>
+        <p>Por texto ou por áudio, com voz natural, a qualquer hora. Atende todos os leads de uma vez, sem fila.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17h5l3-6h3l1 6M9 8h4l1 3"/></svg></div>
+        <h3>Mostra a moto certa</h3>
+        <p>Vídeo, preço e catálogo da sua loja. Entende o apelido que o cliente usa e manda o modelo certo, de qualquer marca.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <h3>Simula nos bancos sozinho</h3>
+        <p>Coleta CPF, nascimento, CNH e entrada, um de cada vez, e dispara a análise em vários bancos sem ninguém da loja.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div>
+        <h3>Não desiste do cliente</h3>
+        <p>Follow-up das 7h às 22h. Crédito recusado? Pede com cuidado outro CPF e oferece o consórcio como plano B.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg></div>
+        <h3>Trabalha dentro do CRM</h3>
+        <p>Preenche o card, move a etapa, marca o anúncio de origem e distribui os leads entre os vendedores.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6M14 16h7M18 13l3 3-3 3"/></svg></div>
+        <h3>Passa para a pessoa certa</h3>
+        <p>Pediu para falar com alguém, ficou irritado, quer peça, oficina ou pagar no cartão: a conversa vai na hora para a equipe.</p>
+      </article>
+    </div>
+
+    <!-- jornada interativa -->
+    <div class="journey reveal" id="journey">
+      <div class="journey__head">
+        <div>
+          <p class="kicker">Do primeiro “oi” ao cliente aprovado</p>
+          <h3 class="h3">Acompanhe um lead passando por cada etapa.</h3>
+        </div>
+        <button class="journey__pause" id="j-pause" type="button" aria-pressed="false">Pausar</button>
+      </div>
+      <div class="journey__tabs" role="tablist" aria-label="Etapas do atendimento">
+        <button role="tab" data-step="0" aria-selected="true"><span>01</span> Atende<i></i></button>
+        <button role="tab" data-step="1" aria-selected="false"><span>02</span> Mostra a moto<i></i></button>
+        <button role="tab" data-step="2" aria-selected="false"><span>03</span> Coleta<i></i></button>
+        <button role="tab" data-step="3" aria-selected="false"><span>04</span> Simula<i></i></button>
+        <button role="tab" data-step="4" aria-selected="false"><span>05</span> Insiste<i></i></button>
+        <button role="tab" data-step="5" aria-selected="false"><span>06</span> Entrega<i></i></button>
+      </div>
+
+      <div class="journey__body">
+        <div class="journey__copy" aria-live="polite">
+          <p class="journey__when" id="j-when">sábado · 22:47</p>
+          <h4 id="j-title">Responde na hora</h4>
+          <p id="j-text">O lead chega do anúncio direto no WhatsApp e recebe resposta em segundos: de dia, de noite, no domingo.</p>
+          <p class="journey__metric" id="j-metric"><b>15 s</b> para a primeira resposta</p>
+        </div>
+
+        <div class="journey__stage">
+          <!-- 0 atende -->
+          <div class="jcard is-on" data-panel="0">
+            <div class="jcard__top"><span class="av">+</span><div><b>Novo lead</b><small>via anúncio no Instagram · primeiro contato</small></div><em>22:47</em></div>
+            <div class="jchat">
+              <div class="jm jm--in">Boa noite! Vi o anúncio da 160. Ainda tem na cor vermelha?</div>
+              <div class="jm jm--out">Boa noite! Tem sim 🔥 Te mando o vídeo dela agora e já te passo a condição.</div>
+              <p class="jnote">⚡ Respondido em 15 s · loja fechada</p>
+            </div>
+          </div>
+          <!-- 1 motos -->
+          <div class="jcard" data-panel="1">
+            <div class="jcard__top"><span class="jtag">Catálogo da loja</span><div><b>Street até R$ 20 mil</b><small>3 modelos encontrados</small></div><em>22:48</em></div>
+            <div class="jbikes">
+              <div class="jbike jbike--hl"><div class="jbike__img" style="--h:350"><svg viewBox="0 0 64 36"><use href="#moto"/></svg><span>▶ vídeo</span></div><b>Street 160</b><small>2026 · vermelha · 0 km</small><strong>R$ 17.990</strong></div>
+              <div class="jbike"><div class="jbike__img" style="--h:210"><svg viewBox="0 0 64 36"><use href="#moto"/></svg><span>▶ vídeo</span></div><b>Trail 190</b><small>2026 · azul · 0 km</small><strong>R$ 19.890</strong></div>
+              <div class="jbike"><div class="jbike__img" style="--h:260"><svg viewBox="0 0 64 36"><use href="#moto"/></svg><span>▶ vídeo</span></div><b>Scooter 125</b><small>2026 · preta · 0 km</small><strong>R$ 13.490</strong></div>
+            </div>
+            <p class="jnote">Entende o apelido que o cliente usa e manda o modelo certo, de qualquer marca.</p>
+          </div>
+          <!-- 2 coleta -->
+          <div class="jcard" data-panel="2">
+            <div class="jcard__top"><span class="jtag">Dados para simular</span><div><b>Um de cada vez, com conferência</b><small>texto ou áudio</small></div><em>22:50</em></div>
+            <ul class="jchecks">
+              <li><i>✓</i><span>CPF</span><b>***.456.789-**</b></li>
+              <li><i>✓</i><span>Data de nascimento</span><b>15/06/1996</b></li>
+              <li><i>✓</i><span>Tem CNH?</span><b>Sim, categoria A</b></li>
+              <li><i>✓</i><span>Vai dar entrada?</span><b>Sem entrada</b></li>
+            </ul>
+            <p class="jnote">Coletado em 2 min 10 s, sem ninguém da loja.</p>
+          </div>
+          <!-- 3 simula -->
+          <div class="jcard" data-panel="3">
+            <div class="jcard__top"><span class="jtag">Simulação</span><div><b>Street 160 · R$ 17.990</b><small>enviada para 4 bancos ao mesmo tempo</small></div><em>22:51</em></div>
+            <ul class="jbanks">
+              <li><span>Banco 1</span><b class="st st--ok">Aprovado</b></li>
+              <li><span>Banco 2</span><b class="st st--no">Recusado</b></li>
+              <li><span>Banco 3</span><b class="st st--ok">Aprovado</b></li>
+              <li><span>Banco 4</span><b class="st st--wait">Em análise</b></li>
+            </ul>
+            <div class="jresult"><small>Melhor condição</small><b>48× de R$ 589</b><span>sem entrada</span></div>
+          </div>
+          <!-- 4 insiste -->
+          <div class="jcard" data-panel="4">
+            <div class="jcard__top"><span class="jtag">Follow-up</span><div><b>O cliente sumiu. O MotoGenius, não.</b><small>só entre 7h e 22h</small></div><em>dom 09:12</em></div>
+            <div class="jchat">
+              <div class="jm jm--out">Bom dia! Sua 160 vermelha foi aprovada em 48× sem entrada. Separei ela pra você até amanhã 🏍️</div>
+              <div class="jm jm--in">Opa! Quero sim. Que horas posso passar aí?</div>
+              <p class="jnote">↺ 45% dos leads que somem voltam a responder</p>
+            </div>
+          </div>
+          <!-- 5 entrega -->
+          <div class="jcard" data-panel="5">
+            <div class="jcard__top"><span class="jtag jtag--ok">CRM AutoGenius</span><div><b>Card movido para “Aprovados”</b><small>tarefa criada para o vendedor</small></div><em>seg 08:00</em></div>
+            <div class="jkanban">
+              <div class="jcol"><small>Em atendimento</small><span class="ghost"></span><span class="ghost"></span></div>
+              <div class="jcol"><small>Simulando</small><span class="ghost"></span></div>
+              <div class="jcol jcol--hl"><small>Aprovados</small>
+                <div class="jlead"><b>Street 160 · via anúncio</b><span>Aprovado · 48× R$ 589</span><em>📞 Ligar agora · seu vendedor</em></div>
+                <span class="ghost"></span>
+              </div>
+            </div>
+            <p class="jnote">Seu vendedor começa o dia ligando para quem já pode comprar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="moto" viewBox="0 0 64 36"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="26" r="7.5"/><circle cx="52" cy="26" r="7.5"/><path d="M12 26 26 23M52 26 45 10M42 9h6"/></g><path fill="currentColor" d="M17 21c2-5 7-8 13-8h9l4 3h-3l-2 4-6 5h-9c-3 0-5-1-6-4Zm14-9 3-3h7l2 3Z"/><circle cx="46.5" cy="14" r="2.2" fill="currentColor"/></symbol>
+    </svg>
+
+    <div class="outcome">
+      <div class="outcome__card outcome__card--ok reveal"><span>Aprovado</span><p>O vendedor liga para um cliente que já pode comprar. Menos curioso, mais venda.</p></div>
+      <div class="outcome__card outcome__card--no reveal"><span>Recusado</span><p>O pré-atendente pede o CPF de um familiar. Sem outro CPF, oferece o consórcio. Ninguém sai de mãos vazias.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOLLOW-UP ============ -->
+<section class="section" id="followup">
+  <div class="wrap split">
+    <div>
+      <p class="kicker reveal">Follow-up automático</p>
+      <h2 class="h2 reveal">Ninguém fica sem resposta. <span class="muted">Nem quem sumiu.</span></h2>
+      <p class="body reveal">Cada situação tem a sua cadência: quem pediu financiamento recebe áudio; quem teve crédito recusado recebe o pedido de outro CPF. Tudo dentro da janela de 24 horas do WhatsApp, só entre 7h e 22h.</p>
+      <div class="big-stat reveal"><b><span data-count="45">45</span>%</b><span>dos leads que receberam follow-up voltaram a responder. Foram 658 de 1.473 só em novembro, na Moto Fácil.</span></div>
+    </div>
+    <ol class="timeline">
+      <li class="reveal"><time>15 min</time><div><b>Primeiro lembrete</b><p>“Você já tem um modelo em mente?”</p></div></li>
+      <li class="reveal"><time>4 horas</time><div><b>Segunda tentativa</b><p>Por texto ou áudio, do ponto em que a conversa parou.</p></div></li>
+      <li class="reveal"><time>8 horas</time><div><b>Mensagem de encerramento</b><p>Antes de a janela de 24 h do WhatsApp fechar.</p></div></li>
+      <li class="reveal"><time>48 horas</time><div><b>Venda perdida, mas não esquecida</b><p>Se o cliente voltar a escrever, a conversa reabre sozinha.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CRM ============ -->
+<section class="section section--alt" id="crm">
+  <div class="wrap">
+    <div class="center-head">
+      <p class="kicker reveal">CRM AutoGenius</p>
+      <h2 class="h2 reveal">O funil anda <span class="grad-text">sozinho.</span></h2>
+      <p class="body reveal">Cada conversa vira um card. A IA preenche os dados, move a etapa, marca o anúncio de origem e distribui entre os vendedores. Sua equipe abre o CRM e vê onde cada cliente está.</p>
+    </div>
+
+    <div class="crm reveal" id="crm-board">
+      <div class="crm__top">
+        <div class="crm__tabs" role="tablist" aria-label="Funis do CRM">
+          <button role="tab" aria-selected="true" data-funnel="moto">Moto · financiamento</button>
+          <button role="tab" aria-selected="false" data-funnel="cons">Consórcio</button>
+          <button role="tab" aria-selected="false" data-funnel="pecas">Peças, oficina e à vista</button>
+        </div>
+        <span class="crm__hint"><span class="dot"></span> Rodízio automático entre vendedores</span>
+      </div>
+
+      <div class="crm__panel is-on" data-panel-funnel="moto">
+        <div class="crm__board">
+          <div class="crm__stages" id="crm-main"></div>
+          <div class="crm__side"><small>Desvios</small><div id="crm-side"></div></div>
+        </div>
+        <div class="crm__auto" aria-live="polite">
+          <small>Automações nesta etapa</small>
+          <h4 id="crm-title">Novo lead</h4>
+          <ul id="crm-list"></ul>
+        </div>
+      </div>
+
+      <div class="crm__panel" data-panel-funnel="cons" hidden>
+        <ol class="crm__flat">
+          <li><b>Leva o lead ao funil de consórcio</b><span>Quando o cliente pede consórcio ou quando o crédito não sai.</span></li>
+          <li><b>Envia a tabela de planos da loja</b><span>Direto do cadastro da loja, sem digitar nada.</span></li>
+          <li><b>Informa as parcelas do modelo</b><span>Em todos os prazos disponíveis.</span></li>
+          <li><b>Coleta o cadastro e passa ao especialista</b><span>Com tarefa criada no CRM.</span></li>
+        </ol>
+      </div>
+
+      <div class="crm__panel" data-panel-funnel="pecas" hidden>
+        <ol class="crm__flat">
+          <li><b>Descobre a peça ou o serviço</b><span>E o modelo da moto do cliente.</span></li>
+          <li><b>Responde o básico na hora</b><span>Endereço, horário, cores e catálogo.</span></li>
+          <li><b>À vista e cartão vão direto ao vendedor</b><span>Assim que o modelo está definido.</span></li>
+          <li><b>Tudo registrado no CRM</b><span>Com tarefa para a pessoa certa da equipe.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="handoff reveal">
+      <div class="handoff__head"><small>Aprovou e ninguém ligou?</small><b>O lead passa adiante sozinho.</b></div>
+      <ol class="handoff__steps">
+        <li><span>1º vendedor</span><b>15 min</b></li>
+        <li><span>2º vendedor</span><b>10 min</b></li>
+        <li><span>3º vendedor</span><b>5 min</b></li>
+      </ol>
+      <p>Regras definidas com a sua equipe comercial e acompanhadas pela supervisão.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTROLE ============ -->
+<section class="section" id="controle">
+  <div class="wrap">
+    <div class="center-head">
+      <p class="kicker reveal">Segurança e controle</p>
+      <h2 class="h2 reveal">A loja continua <span class="grad-text">no comando.</span></h2>
+      <p class="body reveal">A IA trabalha dentro das regras que a sua equipe aprova. E qualquer pessoa da loja assume a conversa quando quiser.</p>
+    </div>
+    <div class="guard">
+      <article class="guard__item reveal"><i>01</i><h3>Humano assume</h3><p>Uma etiqueta no CRM desliga a IA naquele lead. O vendedor entra quando quiser.</p></article>
+      <article class="guard__item reveal"><i>02</i><h3>Regras travadas</h3><p>Os passos críticos são executados pelo sistema, sem depender do julgamento da IA.</p></article>
+      <article class="guard__item reveal"><i>03</i><h3>Sem invenção</h3><p>Preços, cores e condições vêm do cadastro da loja. Aprovação de crédito nunca é prometida.</p></article>
+      <article class="guard__item reveal"><i>04</i><h3>Tudo registrado</h3><p>Notas no card mostram tudo o que foi enviado, inclusive o texto dos áudios.</p></article>
+      <article class="guard__item reveal"><i>05</i><h3>LGPD</h3><p>Os dados são processados só pelas ferramentas contratadas em nome da própria loja.</p></article>
+      <article class="guard__item reveal"><i>06</i><h3>Evolução contínua</h3><p>Cada situação nova vira uma regra e passa por testes antes de ir ao ar.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTADOS ============ -->
+<section class="section section--glow" id="resultados">
+  <div class="wrap">
+    <div class="center-head">
+      <p class="kicker reveal">Dados reais · Moto Fácil Shineray</p>
+      <h2 class="h2 reveal">Mesmo volume de leads. <span class="grad-text">2,6× mais clientes aprovados.</span></h2>
+      <p class="body reveal">O MotoGenius foi construído e testado na operação diária de uma concessionária, com um sócio que vende moto todo dia. Comparamos a média de janeiro a outubro de 2026, antes da IA, com novembro de 2026, com a IA atendendo todos os leads.</p>
+    </div>
+
+    <div class="ba">
+      <div class="ba__card reveal">
+        <small>Primeira resposta ao cliente</small>
+        <div class="ba__row"><s>28 min</s><i>→</i><b class="grad-text">15 s</b></div>
+        <p>Mediana da primeira resposta. E 100% dos leads respondidos em até 1 minuto, de dia ou de noite.</p>
+        <span class="ba__tag">~110× mais rápido</span>
+      </div>
+      <div class="ba__card reveal">
+        <small>Até o vendedor assumir o lead</small>
+        <div class="ba__row"><s>5h28</s><i>→</i><b class="grad-text">7 min</b></div>
+        <p>O cliente chega ao vendedor enquanto ainda está com o celular na mão. Da simulação ao resultado dos bancos: 1 minuto.</p>
+        <span class="ba__tag">~47× mais rápido</span>
+      </div>
+    </div>
+
+    <div class="funnel-wrap">
+      <div class="cmp reveal" aria-label="Média mensal antes da IA comparada a novembro de 2026">
+        <div class="cmp__head"><p class="funnel__title">Por mês · antes × com a IA</p><span class="cmp__legend"><i class="cmp__k cmp__k--old"></i>Jan–out/26 <i class="cmp__k cmp__k--new"></i>Nov/26</span></div>
+        <div class="cmp__row"><span class="cmp__label">Leads no WhatsApp</span><div class="cmp__bars"><div class="cmp__b cmp__b--old"><i style="--w:100%"></i><b>2.173</b></div><div class="cmp__b cmp__b--new"><i style="--w:98.5%"></i><b>2.141</b></div></div><em>mesmo volume</em></div>
+        <div class="cmp__row"><span class="cmp__label">Clientes com crédito aprovado</span><div class="cmp__bars"><div class="cmp__b cmp__b--old"><i style="--w:38%"></i><b>88</b></div><div class="cmp__b cmp__b--new"><i style="--w:100%"></i><b>230</b></div></div><em class="up">2,6×</em></div>
+        <div class="cmp__row"><span class="cmp__label">Taxa de aprovação das simulações</span><div class="cmp__bars"><div class="cmp__b cmp__b--old"><i style="--w:42%"></i><b>10,6%</b></div><div class="cmp__b cmp__b--new"><i style="--w:100%"></i><b>25%</b></div></div><em class="up">+14 pontos</em></div>
+        <div class="cmp__row"><span class="cmp__label">Leads com o anúncio de origem marcado</span><div class="cmp__bars"><div class="cmp__b cmp__b--old"><i style="--w:6%"></i><b>6%</b></div><div class="cmp__b cmp__b--new"><i style="--w:100%"></i><b>100%</b></div></div><em class="up">todos</em></div>
+      </div>
+      <div class="funnel-side">
+        <div class="ring-card reveal">
+          <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+            <circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.08)" stroke-width="12" fill="none"/>
+            <circle class="ring__val" cx="60" cy="60" r="50" stroke="url(#g-arc)" stroke-width="12" fill="none" stroke-linecap="round" pathLength="100" style="--v:67"/>
+          </svg>
+          <div><b>2 em 3</b><p>vendas da loja vieram do digital: 39 das 58 em outubro e novembro.</p></div>
+        </div>
+        <div class="mini-stats">
+          <div class="reveal"><b data-count="94">94</b><span>clientes aprovados com um novo CPF depois de uma recusa do banco</span></div>
+          <div class="reveal"><b data-count="658" data-sep>658</b><span>leads que tinham sumido e voltaram no follow-up em novembro</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="source center">Fonte: CRM e painel da IA da Moto Fácil Shineray. Média mensal de janeiro a outubro de 2026 (antes da IA) comparada a novembro de 2026. “2 em 3”: origem das vendas registrada no CRM em outubro e novembro de 2026.</p>
+  </div>
+</section>
+
+<!-- ============ PAINEL ============ -->
+<section class="section" id="painel">
+  <div class="wrap split split--wide">
+    <div>
+      <p class="kicker reveal">Painel</p>
+      <h2 class="h2 reveal">Saiba qual anúncio <span class="grad-text">vende moto</span>, não só qual gera lead.</h2>
+      <p class="body reveal">Cada etapa do funil, o tempo de resposta da equipe e a conversão por vendedor e por anúncio, atualizados sozinhos. Antes, só 6% dos leads tinham a origem marcada. Agora, 100%. Para redes e grupos, todas as lojas num painel só.</p>
+      <div class="callout reveal">
+        <p>O anúncio <b>#66</b> trouxe 35% menos leads que o <b>#91</b>, mas gerou <b>mais CPFs</b> (242 contra 228) e <b>mais aprovados</b> (53 contra 44). Sem o painel, a loja continuaria investindo no anúncio que traz volume e não traz venda.</p>
+      </div>
+    </div>
+    <div class="dash reveal">
+      <div class="dash__bar"><i></i><i></i><i></i><span>CPFs e aprovados por anúncio · novembro/2026</span></div>
+      <div class="dash__scroll">
+        <table>
+          <thead><tr><th>Origem</th><th>Leads</th><th>CPFs</th><th>Aprovados</th><th>Taxa de aprovação</th></tr></thead>
+          <tbody>
+            <tr><td>#91</td><td><span class="cell-bar" style="--w:100%"></span>622</td><td>228</td><td class="ok">44</td><td>20%</td></tr>
+            <tr class="hl"><td>#66</td><td><span class="cell-bar" style="--w:65%"></span>402</td><td>242</td><td class="ok">53</td><td>23%</td></tr>
+            <tr><td>#10</td><td><span class="cell-bar" style="--w:53%"></span>327</td><td>221</td><td class="ok">38</td><td>18%</td></tr>
+            <tr><td>Orgânico</td><td><span class="cell-bar" style="--w:46%"></span>286</td><td>157</td><td class="ok">55</td><td>36%</td></tr>
+            <tr><td>#112</td><td><span class="cell-bar" style="--w:31%"></span>194</td><td>89</td><td class="ok">32</td><td>36%</td></tr>
+            <tr><td>#123</td><td><span class="cell-bar" style="--w:15%"></span>90</td><td>18</td><td class="ok">5</td><td>31%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="dash__foot">Recorte do painel real da Moto Fácil Shineray, novembro de 2026. Cada # é um anúncio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LADO A LADO ============ -->
+<section class="section section--alt" id="lado-a-lado">
+  <div class="wrap split split--media split--rev">
+    <div>
+      <p class="kicker reveal">Lado a lado</p>
+      <h2 class="h2 reveal">Não substitui seu vendedor. <span class="grad-text">Faz ele vender mais.</span></h2>
+      <p class="body reveal">O pré-atendente faz o trabalho repetitivo: responder, coletar dado, insistir. Seu vendedor fica com o que só gente faz bem: ligar, negociar e entregar a chave.</p>
+      <div class="compare reveal" role="table" aria-label="Atendimento comum comparado ao MotoGenius">
+        <div class="compare__row compare__head" role="row"><span role="columnheader"></span><span role="columnheader">Atendimento comum</span><span role="columnheader">Com MotoGenius</span></div>
+        <div class="compare__row" role="row"><span role="rowheader">Horário</span><span role="cell">Das 8h às 18h</span><span role="cell">24 horas, 7 dias</span></div>
+        <div class="compare__row" role="row"><span role="rowheader">Resposta</span><span role="cell">Minutos ou horas</span><span role="cell">Segundos</span></div>
+        <div class="compare__row" role="row"><span role="rowheader">Leads juntos</span><span role="cell">Um de cada vez</span><span role="cell">Todos de uma vez</span></div>
+        <div class="compare__row" role="row"><span role="rowheader">Follow-up</span><span role="cell">Quando sobra tempo</span><span role="cell">Sempre, na hora certa</span></div>
+        <div class="compare__row" role="row"><span role="rowheader">Simulação</span><span role="cell">Manual, às vezes no outro dia</span><span role="cell">Automática, em minutos</span></div>
+        <div class="compare__row" role="row"><span role="rowheader">CRM atualizado</span><span role="cell">Quando lembra de preencher</span><span role="cell">Sempre, sozinho</span></div>
+        <div class="compare__row" role="row"><span role="rowheader">Folga, férias e atestado</span><span role="cell">Acontece</span><span role="cell">Nunca</span></div>
+      </div>
+    </div>
+    <figure class="photo photo--tall reveal">
+      <img src="assets/img/vendedor.jpg" alt="Vendedor de loja de motos sorrindo ao telefone com cliente aprovado" loading="lazy">
+      <figcaption><span class="pill pill--ok">Aprovado</span> Ligando para quem já pode comprar</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CALCULADORA ============ -->
+<section class="section" id="calculadora">
+  <div class="wrap">
+    <div class="center-head">
+      <p class="kicker reveal">A conta que ninguém faz</p>
+      <h2 class="h2 reveal">Quantas motos sua loja entrega <span class="muted">para o concorrente</span> por mês?</h2>
+      <p class="body reveal">Mexa nos números da sua loja.</p>
+    </div>
+    <div class="calc reveal">
+      <form class="calc__inputs" id="calc" onsubmit="return false">
+        <label>
+          <span>Leads por mês no WhatsApp <output id="o-leads">1.000</output></span>
+          <input type="range" id="leads" min="100" max="6000" step="50" value="1000">
+        </label>
+        <label>
+          <span>Leads que esfriam sem resposta a tempo <output id="o-frio">20%</output></span>
+          <input type="range" id="frio" min="5" max="60" step="1" value="20">
+        </label>
+        <label>
+          <span>Quantos virariam venda com resposta na hora <output id="o-conv">8%</output></span>
+          <input type="range" id="conv" min="1" max="20" step="1" value="8">
+        </label>
+        <label>
+          <span>Ticket médio da moto <output id="o-ticket">R$ 15.000</output></span>
+          <input type="range" id="ticket" min="6000" max="80000" step="500" value="15000">
+        </label>
+      </form>
+      <div class="calc__out" aria-live="polite">
+        <svg class="calc__gauge" viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12" stroke-linecap="round"/>
+          <path id="calc-arc" d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="url(#g-arc)" stroke-width="12" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100;stroke-dashoffset:60"/>
+        </svg>
+        <b class="calc__motos"><span id="r-motos">16</span> motos</b>
+        <p>por mês saindo pela porta do concorrente.</p>
+        <div class="calc__money"><small>Em vendas perdidas</small><b id="r-reais">R$ 240 mil</b><small>por mês · <span id="r-ano">R$ 2,9 milhões</span> por ano</small></div>
+        <a href="#contato" class="btn btn--grad btn--block">Quero recuperar essas vendas</a>
+      </div>
+    </div>
+    <p class="source center">Simulação ilustrativa com os números que você informar. Não representa promessa de resultado.</p>
+  </div>
+</section>
+
+<!-- ============ PARA QUEM ============ -->
+<section class="section section--alt" id="para-quem">
+  <div class="wrap">
+    <div class="center-head">
+      <p class="kicker reveal">Para quem é</p>
+      <h2 class="h2 reveal">Para quem vende moto. <span class="grad-text">De qualquer marca.</span></h2>
+    </div>
+    <div class="who">
+      <article class="who__card reveal"><span>01</span><h3>Concessionárias</h3><p>Lojas de marca que recebem lead de anúncio todo dia e precisam aprovar crédito rápido.</p></article>
+      <article class="who__card reveal"><span>02</span><h3>Lojas multimarcas</h3><p>Catálogo grande, vários modelos e marcas. O pré-atendente encontra a moto certa pelo apelido.</p></article>
+      <article class="who__card reveal"><span>03</span><h3>Seminovas e usadas</h3><p>Estoque que muda toda semana, com preço e vídeo de cada moto atualizados no atendimento.</p></article>
+      <article class="who__card reveal"><span>04</span><h3>Redes e grupos</h3><p>Várias lojas, um painel só. Compare anúncios, cidades e equipes com os mesmos números.</p></article>
+    </div>
+    <div class="flow reveal" id="flow">
+      <div class="flow__head">
+        <p class="kicker">Conexões</p>
+        <h3 class="h3">Funciona com o que sua loja já usa.</h3>
+      </div>
+      <div class="flow__grid">
+        <svg class="flow__lines" id="flow-lines" aria-hidden="true"></svg>
+        <div class="flow__col" data-side="in">
+          <small>De onde o lead vem</small>
+          <span class="node">Anúncios no Instagram</span>
+          <span class="node">Anúncios no Facebook</span>
+          <span class="node">WhatsApp da loja <em>API oficial</em></span>
+          <span class="node">Orgânico e indicação</span>
+        </div>
+        <div class="flow__hub">
+          <div class="flow__core"><img src="assets/icone.png" alt="MotoGenius" width="84" height="84"></div>
+          <p>Atende, qualifica<br>e simula</p>
+        </div>
+        <div class="flow__col" data-side="out">
+          <small>Para onde vai</small>
+          <span class="node">Bancos e financeiras</span>
+          <span class="node">CRM AutoGenius <em>ou o seu, como o Kommo</em></span>
+          <span class="node node--hl">Seu vendedor</span>
+          <span class="node">Consórcio</span>
+          <span class="node">Painel por anúncio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPLANTAÇÃO ============ -->
+<section class="section" id="implantacao">
+  <div class="wrap">
+    <div class="split split--wide">
+      <div>
+        <p class="kicker reveal">Como começa</p>
+        <h2 class="h2 reveal">Em menos de 30 dias, sua loja <span class="grad-text">atende assim.</span></h2>
+        <p class="body reveal">A gente faz tudo. Sua equipe só precisa passar o catálogo e os acessos. Depois do lançamento, cada erro visto numa conversa vira uma regra nova: o atendimento melhora toda semana.</p>
+        <p class="req reveal"><b>O que a loja precisa ter:</b> número no WhatsApp Business API, cadastro nos bancos e os vídeos das motos. O CRM a gente leva: o CRM da AutoGenius, com todas as etapas da venda. Se a loja já usa outro, como o Kommo, o MotoGenius trabalha com ele.</p>
+      </div>
+      <ol class="weeks">
+        <li class="reveal"><span>Semana 1</span><b>Conhecer</b><p>Catálogo, preços, vídeos, tom de voz e o jeito de vender da loja.</p></li>
+        <li class="reveal"><span>Semana 2</span><b>Montar</b><p>Pré-atendente com o nome da loja, ligado ao WhatsApp, ao CRM e aos bancos.</p></li>
+        <li class="reveal"><span>Semana 3</span><b>Testar</b><p>Conversas de teste e simulações só observando, sem risco.</p></li>
+        <li class="reveal"><span>Semana 4</span><b>Lançar</b><p>Equipe treinada no CRM e no painel. IA ligada para todos os leads.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRUPO / TIME ============ -->
+<section class="section section--alt" id="grupo">
+  <div class="wrap">
+    <div class="group reveal">
+      <div class="group__brand">
+        <img src="assets/autogenius-icone.png" alt="" width="72" height="77">
+        <div>
+          <small>Uma empresa do grupo</small>
+          <b class="ag-word">Auto<span>Genius</span></b>
+        </div>
+      </div>
+      <div class="group__copy">
+        <h2 class="h2">Não somos uma agência de marketing. <span class="grad-text">Somos uma empresa de inteligência artificial.</span></h2>
+        <p class="body">O MotoGenius é a plataforma para lojas de motos da AutoGenius, software house de IA de Recife que coloca inteligência artificial para trabalhar dentro de empresas de todo o Brasil. A agência traz o lead; a gente cuida do que vem depois do anúncio, com tecnologia que nós mesmos desenvolvemos. E funciona junto com a sua agência.</p>
+        <ul class="group__nums">
+          <li><b>80+</b><span>empresas com IA da AutoGenius em produção</span></li>
+          <li><b>3 milhões</b><span>de mensagens processadas pelos agentes</span></li>
+          <li><b>LGPD</b><span>seus dados não são usados para treinar IA</span></li>
+        </ul>
+        <a href="https://useautogenius.com" target="_blank" rel="noopener" class="link-arrow">Conheça a AutoGenius em useautogenius.com <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div class="team">
+      <article class="person reveal">
+        <img src="assets/img/yuri.jpg" alt="Yuri Matos" loading="lazy" width="300" height="300">
+        <div><h3>Yuri Matos</h3><small>Fundador e CEO da AutoGenius</small><p>Já colocou inteligência artificial para rodar em redes com quase mil lojas. Criou a IA que ficou entre as 6 melhores do mundo em 2025 no Amigo Tech, prêmio mundial do Google.</p><p class="person__brands"><span>Já implantou IA em redes como</span> Aramis · Calvin Klein · Vivara · Usaflex</p></div>
+      </article>
+      <article class="person reveal">
+        <img src="assets/img/guilherme.jpg" alt="Guilherme Moraes" loading="lazy" width="300" height="300">
+        <div><h3>Guilherme Moraes</h3><small>Sócio do MotoGenius e da Moto Fácil</small><p>Dono de concessionária, construiu a IA que roda na própria loja e conhece o fluxo da venda por dentro.</p><p class="person__brands"><span>Trajetória</span> Moto Honda da Amazônia: comercial, treinamento e campo pós-venda · ACE Consultoria · Administração na UFPE</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="duvidas">
+  <div class="wrap faq-wrap">
+    <div>
+      <p class="kicker reveal">Dúvidas</p>
+      <h2 class="h2 reveal">Perguntas que todo dono de loja faz.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Funciona para qualquer marca de moto?</summary><p>Sim. O MotoGenius nasceu numa concessionária, mas funciona para lojas de qualquer marca, multimarcas e lojas de seminovas. A gente monta o atendimento com o catálogo, os preços e os vídeos da sua loja.</p></details>
+      <details class="reveal"><summary>Vai substituir meus vendedores?</summary><p>Não. Ele faz o pré-atendimento: responde, mostra a moto, coleta os dados e simula o crédito. Quando o cliente é aprovado, o card vai para o seu vendedor ligar e fechar.</p></details>
+      <details class="reveal"><summary>O cliente percebe que é uma IA?</summary><p>O pré-atendente se apresenta pelo nome, com o tom de voz da sua loja, e responde por texto ou áudio com voz natural. Quando precisa de alguém da equipe, a conversa passa para o vendedor.</p></details>
+      <details class="reveal"><summary>A IA pode inventar preço ou prometer aprovação?</summary><p>Não. Preços, cores e condições vêm do cadastro da loja, e a aprovação de crédito nunca é prometida. Os passos críticos são travados no sistema, e uma etiqueta no CRM desliga a IA em qualquer conversa para o vendedor assumir.</p></details>
+      <details class="reveal"><summary>Com quais bancos ele simula?</summary><p>Com os bancos e financeiras em que a sua loja já tem cadastro. A análise roda em vários bancos ao mesmo tempo, sem ninguém da loja precisar entrar em cada sistema.</p></details>
+      <details class="reveal"><summary>Preciso trocar meu CRM ou meu número de WhatsApp?</summary><p>Não. A gente usa o CRM da AutoGenius, bem completo, com todas as etapas da venda, do primeiro contato até a moto vendida. Mas se a loja já trabalha com outro CRM, como o Kommo, o MotoGenius funciona com ele. O número precisa estar na API oficial do WhatsApp Business; se ainda não estiver, a gente ajuda na migração.</p></details>
+      <details class="reveal"><summary>Quanto tempo leva para começar?</summary><p>Menos de 30 dias, em quatro etapas: conhecer a loja, montar, testar e lançar. Na semana de teste, tudo roda só observando, sem risco para os clientes.</p></details>
+      <details class="reveal"><summary>E os dados dos meus clientes?</summary><p>Seguimos a LGPD, com cláusula de confidencialidade. Os dados da sua loja não são usados para treinar modelos de IA.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / CONTATO ============ -->
+<section class="cta" id="contato">
+  <img src="assets/img/estrada.jpg" alt="" class="cta__bg" loading="lazy">
+  <div class="cta__shade" aria-hidden="true"></div>
+  <div class="wrap cta__grid">
+    <div class="cta__copy">
+      <h2 class="display display--md reveal">Cada lead respondido na hora é <span class="grad-text">uma moto a mais na rua.</span></h2>
+      <p class="lead reveal">Conte rapidinho sobre a sua loja. A gente mostra o MotoGenius funcionando com os seus números.</p>
+    </div>
+    <form class="form reveal" id="lead-form" novalidate>
+      <h3>Quero uma demonstração</h3>
+      <label><span>Seu nome</span><input name="nome" required autocomplete="name" placeholder="Como podemos te chamar?"></label>
+      <label><span>Nome da loja</span><input name="loja" required placeholder="Ex.: Moto Center"></label>
+      <div class="form__row">
+        <label><span>Cidade</span><input name="cidade" required autocomplete="address-level2" placeholder="Cidade / UF"></label>
+        <label><span>Leads por mês</span>
+          <select name="volume"><option>Até 300</option><option selected>300 a 1.000</option><option>1.000 a 3.000</option><option>Mais de 3.000</option><option>Não sei</option></select>
+        </label>
+      </div>
+      <label><span>Marcas que você vende</span><input name="marcas" placeholder="Uma ou várias, multimarcas, seminovas…"></label>
+      <button class="btn btn--grad btn--block" type="submit">Chamar no WhatsApp
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="form__note" id="form-note">Abre o WhatsApp com a sua mensagem pronta. Sem spam.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <img src="assets/logo.png" alt="MotoGenius" width="200" height="37">
+      <p>IA que atende, simula e entrega o cliente aprovado para lojas de motos de todo o Brasil.</p>
+      <p class="footer__mail"><a href="mailto:yuri@motogenius.com.br">yuri@motogenius.com.br</a><a href="mailto:guilherme@motogenius.com.br">guilherme@motogenius.com.br</a></p>
+    </div>
+    <nav aria-label="Rodapé">
+      <b>MotoGenius</b>
+      <a href="#como-funciona">Como funciona</a><a href="#resultados">Resultados</a><a href="#painel">Painel</a><a href="#calculadora">Calculadora</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="footer__group">
+      <b>Grupo AutoGenius</b>
+      <a href="https://useautogenius.com" target="_blank" rel="noopener">useautogenius.com</a>
+      <a href="https://www.instagram.com/useautogenius/" target="_blank" rel="noopener">Instagram @useautogenius</a>
+      <address>Empresarial Rio Capibaribe, sala 203<br>Rua Capitão José da Luz, 58 · Ilha do Leite<br>Recife · PE · 50070-540</address>
+    </div>
+  </div>
+  <div class="wrap footer__legal">
+    <span>© 2026 MotoGenius · uma empresa do grupo AutoGenius · Auto Genius Soluções Inteligentes Ltda · CNPJ 61.383.608/0001-37</span>
+    <a href="#topo">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<a href="#contato" class="fab" aria-label="Falar com a MotoGenius">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6A8.4 8.4 0 0 1 7.6 19L3 20.4l1.5-4.4A8.4 8.4 0 1 1 20 11.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.2c.3 2.4 2.6 4.8 5.6 5.6l1.2-1.3-1.8-1-.9.8c-1-.5-1.8-1.3-2.3-2.3l.8-.9-1-1.8Z" fill="currentColor"/></svg>
+  <span>Demonstração</span>
+</a>
+
+<script src="app.js" defer></script>
+</body>
+</html>
